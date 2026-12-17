@@ -32,8 +32,10 @@ public abstract class HorseScreenMixin extends AbstractMountInventoryScreen<Hors
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor drawContext, int mouseX, int mouseY) {
-        super.extractLabels(drawContext, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor drawContext) {
+        super.extractLabels(drawContext);
+        int mouseX = drawContext.mouseX();
+        int mouseY = drawContext.mouseY();
         ModConfig config = HorseStatsVanilla.config();
         if (!config.showValue() || !(this.mount instanceof AbstractHorse entity)) {
             return;
