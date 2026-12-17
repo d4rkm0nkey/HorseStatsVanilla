@@ -215,12 +215,14 @@ public final class ModConfigScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
             int right = getContentRight();
             if (widget != null) {
                 right -= widget.getWidth();
                 widget.setPosition(right, getContentYMiddle() - widget.getHeight() / 2);
-                widget.extractRenderState(graphics, mouseX, mouseY, a);
+                widget.extractRenderState(graphics);
                 right -= 4;
             }
             if (preview != null) {
